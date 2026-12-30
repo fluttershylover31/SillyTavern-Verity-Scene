@@ -1,0 +1,14 @@
+{
+    "display_name": "Verity Scene",
+    "loading_order": 20,
+    "requires": [],
+    "optional": [],
+    "js": "index.js",
+    "css": "style.css",
+    "author": "YOUR-NAME",
+    "version": "0.1.0",
+    "homePage": "https://github.com/fluttershylover31/SillyTavern-Verity-Scene",
+    "minimum_client_version": "1.20.0",
+    "generate_interceptor": "verityScene_interceptor",
+    "hooks": { "activate": "onActivate", "clean": "onClean" }
+}

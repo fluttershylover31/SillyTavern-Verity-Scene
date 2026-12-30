@@ -1,0 +1,257 @@
+/* Verity Scene - everything is namespaced with vsm- */
+
+.vsm-card {
+    --vsm-bg: #151821;
+    --vsm-fg: #d8dce8;
+    --vsm-dim: #8d94a8;
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: var(--vsm-max-width, 440px);
+    margin: 10px 0;
+    background: var(--vsm-bg);
+    color: var(--vsm-fg);
+    border: 1px solid rgba(255, 255, 255, .12);
+    border-radius: 10px;
+    overflow: hidden;
+    font-size: 12.5px;
+    line-height: 1.35;
+    text-align: left;
+}
+
+.vsm-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, .08);
+    white-space: nowrap;
+}
+
+.vsm-label {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-weight: 600;
+}
+
+.vsm-scale {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: var(--vsm-dim);
+    flex: 0 0 auto;
+}
+
+.vsm-bar {
+    display: inline-block;
+    height: 6px;
+    min-width: 4px;
+    width: 40px;
+    border: 1px solid var(--vsm-fg);
+    border-top: 0;
+    box-sizing: border-box;
+}
+
+.vsm-north {
+    color: var(--vsm-dim);
+    flex: 0 0 auto;
+}
+
+.vsm-warn {
+    color: #e8b04a;
+    cursor: help;
+    flex: 0 0 auto;
+}
+
+.vsm-warn[hidden] {
+    display: none;
+}
+
+.vsm-zoom,
+.vsm-view,
+.vsm-rot,
+.vsm-wall {
+    flex: 0 0 auto;
+    background: transparent;
+    color: var(--vsm-fg);
+    border: 1px solid rgba(255, 255, 255, .2);
+    border-radius: 6px;
+    padding: 2px 8px;
+    min-width: 30px;
+    min-height: 28px;
+    cursor: pointer;
+    font-size: 15px;
+    line-height: 1;
+}
+
+.vsm-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    cursor: zoom-in;
+    touch-action: manipulation;
+}
+
+.vsm-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 14px;
+    padding: 6px 10px 8px;
+    border-top: 1px solid rgba(255, 255, 255, .08);
+}
+
+.vsm-lg {
+    flex: 1 1 100%;
+}
+
+.vsm-ob {
+    flex: 0 0 auto;
+}
+
+.vsm-key {
+    flex: 1 1 100%;
+    color: var(--vsm-dim);
+    margin-top: 2px;
+}
+
+/* collapsed / pending notes */
+.vsm-note {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: var(--vsm-max-width, 440px);
+    margin: 8px 0;
+    padding: 6px 10px;
+    border: 1px dashed rgba(255, 255, 255, .2);
+    border-radius: 8px;
+    color: #8d94a8;
+    font-size: 12.5px;
+    cursor: pointer;
+}
+
+.vsm-note[data-pending] {
+    cursor: default;
+}
+
+/* full-screen viewer and tool overlays */
+.vsm-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    display: flex;
+    flex-direction: column;
+    background: rgba(8, 10, 15, .97);
+    color: #d8dce8;
+    font-size: 14px;
+}
+
+.vsm-ov-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, .1);
+    flex: 0 0 auto;
+}
+
+.vsm-ov-title {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-weight: 600;
+}
+
+.vsm-ov-btn {
+    background: #232838;
+    color: #d8dce8;
+    border: 1px solid rgba(255, 255, 255, .18);
+    border-radius: 8px;
+    padding: 6px 12px;
+    min-width: 40px;
+    min-height: 38px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.vsm-ov-body {
+    position: relative;
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: hidden;
+    touch-action: none;
+}
+
+.vsm-ov-body > svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+}
+
+.vsm-ov-foot {
+    flex: 0 0 auto;
+    max-height: 30%;
+    overflow: auto;
+    padding: 6px 10px 10px;
+    border-top: 1px solid rgba(255, 255, 255, .1);
+}
+
+.vsm-ov-scroll {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: auto;
+    padding: 10px;
+}
+
+.vsm-ov-scroll textarea {
+    width: 100%;
+    min-height: 60vh;
+    box-sizing: border-box;
+    background: #10131b;
+    color: #d8dce8;
+    border: 1px solid rgba(255, 255, 255, .15);
+    border-radius: 8px;
+    padding: 8px;
+    font: 12px/1.4 monospace;
+}
+
+.vsm-ov-scroll .vsm-card {
+    max-width: 100%;
+}
+
+/* settings panel */
+.vsm-settings .vsm-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 6px 0;
+    flex-wrap: wrap;
+}
+
+.vsm-settings .vsm-row > label {
+    flex: 1 1 auto;
+}
+
+.vsm-settings h4 {
+    margin: 12px 0 4px;
+    opacity: .85;
+}
+
+.vsm-settings textarea {
+    width: 100%;
+    min-height: 140px;
+    box-sizing: border-box;
+}
+
+.vsm-settings .vsm-small {
+    opacity: .7;
+    font-size: .85em;
+}
